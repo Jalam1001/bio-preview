@@ -1,11 +1,6 @@
-/* Preview only: remove any previously registered service worker and its caches. */
+/* Preview only: unregister any previously registered preview service worker.
+   Leave shared-origin caches alone so the live bio site is unaffected. */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys
-        .filter((k) => k.startsWith('javed-alam-bio-'))
-        .map((k) => caches.delete(k))))
-      .then(() => self.registration.unregister())
-  );
+  event.waitUntil(self.registration.unregister());
 });
